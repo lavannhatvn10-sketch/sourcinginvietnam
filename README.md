@@ -1,3 +1,3 @@
 # sourcinginvietnam.com
 
-Static site for SourcingInVietnam, deployed with Cloudflare Pages (no build step, output directory `/`).
+Static site for SourcingInVietnam, deployed as a Cloudflare Worker with static assets (`public/`). Push to `main` and Workers Builds runs `npx wrangler deploy`.
