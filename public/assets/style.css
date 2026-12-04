@@ -239,4 +239,4 @@ footer .logo span span{color:var(--gold-soft)!important}
 
 .cf .hp{display:none}.okmsg.is-ok,.okmsg.is-err{display:block}.okmsg .m-ok,.okmsg .m-err{display:none}.okmsg.is-ok .m-ok,.okmsg.is-err .m-err{display:inline}.okmsg.is-err{border-left-color:#a33}.cf button:disabled{opacity:.6}
 
-.f-wa{position:fixed;left:18px;bottom:24px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2);transition:transform .2s}.f-wa:hover{transform:scale(1.08)}.f-wa svg{width:30px;height:30px}@media(max-width:640px){.f-wa{left:12px;bottom:16px;width:48px;height:48px}.f-wa svg{width:27px;height:27px}}
+.f-wa{position:fixed;right:18px;bottom:24px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2);transition:transform .2s}.f-wa:hover{transform:scale(1.08)}.f-wa svg{width:30px;height:30px}@media(max-width:640px){.f-wa{right:12px;bottom:16px;width:48px;height:48px}.f-wa svg{width:27px;height:27px}}
