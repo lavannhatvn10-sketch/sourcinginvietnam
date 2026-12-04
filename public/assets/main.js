@@ -23,14 +23,24 @@
   modal.querySelector('.close').addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  document.querySelectorAll('form.cf').forEach(f => f.addEventListener('submit', e => {
+  document.querySelectorAll('form.cf').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!f.reportValidity()) return;
-    const v = n => (f.querySelector('[name="' + n + '"]') || {}).value || '-';
-    const body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nPhone / WhatsApp: ' + v('phone') + '\nCountry: ' + v('country') + '\nPage: ' + location.href + '\n\nRequest:\n' + v('message');
-    location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Sourcing request - ' + v('name')) + '&body=' + encodeURIComponent(body);
-    const ok = f.querySelector('.okmsg');
-    ok.style.display = 'block';
+    const btn = f.querySelector('button[type=submit]'), ok = f.querySelector('.okmsg');
+    const v = n => (f.querySelector('[name="' + n + '"]') || {}).value || '';
+    const data = {
+      access_key: f.dataset.key, subject: 'Sourcing request - ' + v('name'), from_name: 'SourcingInVietnam website',
+      replyto: v('email'), name: v('name'), email: v('email'), phone: v('phone'), country: v('country'),
+      message: v('message'), page: location.href, botcheck: f.querySelector('[name=botcheck]').checked
+    };
+    btn.disabled = true; ok.className = 'okmsg';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.success) throw 0;
+      ok.className = 'okmsg is-ok'; f.reset();
+    } catch (_) { ok.className = 'okmsg is-err'; }
+    btn.disabled = false;
     ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }));
 }

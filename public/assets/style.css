@@ -236,3 +236,5 @@ footer ul a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 footer .logo span span{color:var(--gold-soft)!important}
+
+.cf .hp{display:none}.okmsg.is-ok,.okmsg.is-err{display:block}.okmsg .m-ok,.okmsg .m-err{display:none}.okmsg.is-ok .m-ok,.okmsg.is-err .m-err{display:inline}.okmsg.is-err{border-left-color:#a33}.cf button:disabled{opacity:.6}
