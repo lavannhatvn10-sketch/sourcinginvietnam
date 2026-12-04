@@ -256,3 +256,7 @@ footer .logo span span{color:var(--gold-soft)!important}
 .ptxt h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:12px}.ptxt h3{font-size:1.02rem;margin:22px 0 6px}.ptxt p{margin-bottom:12px}.pmat{font-size:.92rem;color:var(--brown)}
 .psrc h3{margin-bottom:12px}.psrc ol{padding-left:20px;display:grid;gap:6px;font-size:.88rem}.psrc a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){.proj{grid-template-columns:1fr;gap:26px}.proj.rev .pgal{order:0}}
+.ameta{font-size:.85rem;color:var(--brown);opacity:.8;margin-bottom:18px}
+.article h3{font-size:1.05rem;margin:22px 0 6px}
+.article a{text-decoration:underline;text-underline-offset:2px}
+.atable{overflow-x:auto;margin:16px 0 22px}.atable table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}.atable th,.atable td{border:1px solid #e2d6c2;padding:10px 12px;text-align:left;vertical-align:top}.atable th{background:var(--beige);font-weight:600}
