@@ -43,4 +43,8 @@
     btn.disabled = false;
     ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }));
+  document.querySelectorAll('.pgal').forEach(g => g.querySelectorAll('.pthumbs button').forEach(b => b.addEventListener('click', () => {
+    g.querySelector('.pmain img').src = b.dataset.src;
+    g.querySelectorAll('.pthumbs button').forEach(x => x.classList.toggle('on', x === b));
+  })));
 }
