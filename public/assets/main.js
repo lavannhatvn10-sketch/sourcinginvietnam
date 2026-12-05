@@ -1,15 +1,19 @@
 {
   const body = document.body;
-  function setLang(l) {
-    body.classList.toggle('vi', l === 'vi');
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-    try { localStorage.setItem('vs-lang', l); } catch (e) {}
+  // Preview builds switch language in place; the live site uses separate /vi/ URLs (links, not buttons).
+  const langBtns = document.querySelectorAll('button[data-lang]');
+  if (langBtns.length) {
+    const setLang = l => {
+      body.classList.toggle('vi', l === 'vi');
+      document.documentElement.lang = l;
+      langBtns.forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+      try { localStorage.setItem('vs-lang', l); } catch (e) {}
+    };
+    let saved = 'en';
+    try { saved = localStorage.getItem('vs-lang') || 'en'; } catch (e) {}
+    setLang(saved);
+    langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   }
-  let saved = 'en';
-  try { saved = localStorage.getItem('vs-lang') || 'en'; } catch (e) {}
-  setLang(saved);
-  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   const nav = document.getElementById('mainnav');
   const burger = document.querySelector('.burger');

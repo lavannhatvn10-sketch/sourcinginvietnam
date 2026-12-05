@@ -260,3 +260,5 @@ footer .logo span span{color:var(--gold-soft)!important}
 .article h3{font-size:1.05rem;margin:22px 0 6px}
 .article a{text-decoration:underline;text-underline-offset:2px}
 .atable{overflow-x:auto;margin:16px 0 22px}.atable table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}.atable th,.atable td{border:1px solid #e2d6c2;padding:10px 12px;text-align:left;vertical-align:top}.atable th{background:var(--beige);font-weight:600}
+
+.region a[data-lang]{color:inherit;padding:0 2px;text-decoration:none}.region a[data-lang].on{font-weight:600;text-decoration:underline;text-underline-offset:3px}
